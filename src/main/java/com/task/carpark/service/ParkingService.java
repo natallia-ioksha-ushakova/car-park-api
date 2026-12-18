@@ -26,7 +26,7 @@ public class ParkingService {
     private final VehicleTypeProperties vehicleTypeProperties;
 
     public ParkedVehicle park(String registrationNumber, int vehicleCode) {
-        return carParkStorage.park(registrationNumber, vehicleTypeProperties.getTypes().get(vehicleCode), now());
+        return carParkStorage.park(normalise(registrationNumber), vehicleTypeProperties.getTypes().get(vehicleCode), now());
     }
 
     public Bill bill(String registrationNumber) {

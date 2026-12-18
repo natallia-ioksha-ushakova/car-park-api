@@ -5,7 +5,7 @@
 Make sure you have installed:
 
 - **Java JDK 25 or later** (depending on the project's Java version).
-- **Apache Maven 4.2.0 or later**.
+- **Apache Maven 3.9.16 or later**.
 
 You can verify your installations by running:
 
@@ -49,16 +49,80 @@ To execute the unit and integration tests, run:
 ```bash
 mvn test
 ```
+
+### API Endpoints
+
+The application exposes the following REST endpoints.
+
+1. Get Parking Availability
+
+GET /parking
+
+Returns the current number of available and occupied parking spaces.
+Request parameters: None
+Request body: None
+Response: 200 OK
+
+{
+"availableSpaces": 10,
+"occupiedSpaces": 5
+}
+
+2. Park a Vehicle
+
+POST /parking
+Parks a vehicle in the first available parking space and returns its registration number, assigned space number, and parking entry time.
+Request parameters: None
+Request body:
+     ```json
+    {
+    "vehicleReg": "AB12CDE",
+    "vehicleType": 1
+    }
+      ```
+
+Response: 200 OK
+  ```json
+    {
+    "vehicleReg": "AB12CDE",
+    "spaceNumber": 1,
+    "timeIn": "2026-12-18T10:00:00"
+    }
+  ```
+
+3. Generate a Parking Bill
+
+POST /parking/bill
+Removes the vehicle from the car park, releases its parking space, and calculates the final parking charge based on the parking duration.
+Request parameters: None
+Request body:
+
+  ```json
+    {
+    "vehicleReg": "AB12CDE"
+    }
+  ```
+
+Response: 200 OK
+
+  ```json
+  {
+    "billId": "123e4567-e89b-12d3-a456-426614174000",
+    "vehicleReg": "AB12CDE",
+    "vehicleCharge": 2.50,
+    "timeIn": "2026-12-18T10:00:00",
+    "timeOut": "2026-12-18T12:30:00"
+  }
+  ```
+  
 ### Assumptions
 
 - Parking fees are calculated based on the vehicle type and parking duration.
-
 - Vehicle types and their prices are configurable through application.properties.
-
 - Vehicle registration numbers are case-insensitive, and whitespace is ignored.
-
 - Parking entry and exit times are recorded to the nearest second.
-
+- Parking duration is rounded up to the next full minute
+- An additional charge is applied for every complete interval of additionalChargeMinutes parked. 
 - Parking data is stored in memory and is not persisted after the application is restarted.
 
 - Specific HTTP status codes are used for different business exceptions: 
@@ -70,22 +134,20 @@ mvn test
 
 ### Notes and Potential Improvements
 
-1. Given the instruction to keep the implementation relatively simple, some additional features and improvements were not included in the current scope:
+Given the instruction to keep the implementation relatively simple, some additional features and improvements were not included in the current scope:
 
-2. Request validation: Additional validation could be introduced for incoming requests, particularly vehicle registration numbers.
+1. Request validation: Additional validation could be introduced for incoming requests, particularly vehicle registration numbers, vehicle vehicleType.
 
-3. Error handling: Error response structure and messages could be standardised, with more detailed validation information where appropriate.
+2. Error handling: Error response structure and messages could be standardised, with more detailed validation information where appropriate.
 
-4. Concurrency: Explicit synchronisation mechanisms, such as ReentrantLock or ReadWriteLock, could be considered to protect shared in-memory data when handling concurrent requests.
+3. Concurrency: Explicit synchronisation mechanisms, such as ReentrantLock or ReadWriteLock, could be considered to protect shared in-memory data when handling concurrent requests.
 
-5. Storage: The suitability of in-memory storage could be reviewed depending on expected request volume and persistence requirements.
+4. Storage: The suitability of in-memory storage could be reviewed depending on expected request volume and persistence requirements.
 
-6. Time zone: The parking time zone could be explicitly configured rather than relying on the system default.
+5. Time zone: The parking time zone could be explicitly configured rather than relying on the system default.
 
-7. Testing: Integration tests and multithreading tests could be added alongside the existing unit tests.
+6. Testing: Integration tests and multithreading tests could be added alongside the existing unit tests.
 
-8. Security: Dependency vulnerability scanning and static code security analysis could be introduced.
+7. Security: Dependency vulnerability scanning and static code security analysis could be introduced.
 
-9. Project structure: The application could be split into separate Maven modules if there is a requirement to reuse components independently.
-
-10. Build tools: Maven Wrapper could be included to ensure a consistent Maven version across different development environments.
+8. Project structure: The application could be split into separate Maven modules if there is a requirement to reuse components independently.

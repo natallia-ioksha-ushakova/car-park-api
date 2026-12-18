@@ -28,7 +28,7 @@ class ParkingServiceTest {
     @Mock
     private CarParkStorage carParkStorage;
     private ParkingService parkingService;
-    private final VehicleTypeProperties.VehicleConfig vechicleConfig = new VehicleTypeProperties.VehicleConfig("SMALL", 10);
+    private final VehicleTypeProperties.VehicleConfig vehicleConfig = new VehicleTypeProperties.VehicleConfig("SMALL", 10);
     private final LocalDateTime timeIn = LocalDateTime.of(2026, 12, 18, 10, 0, 0);
     private final LocalDateTime timeOut = timeIn.plusMinutes(10);
 
@@ -37,7 +37,7 @@ class ParkingServiceTest {
         Clock clock = Clock.fixed(timeOut.toInstant(ZoneOffset.UTC), ZoneOffset.UTC);
         AdditionalChangeProperties additionalChangeProperties = new AdditionalChangeProperties(5, 100);
 
-        VehicleTypeProperties vehicleTypeProperties = new VehicleTypeProperties(Map.of(1, vechicleConfig));
+        VehicleTypeProperties vehicleTypeProperties = new VehicleTypeProperties(Map.of(1, vehicleConfig));
 
         parkingService = new ParkingService(
                 carParkStorage,
@@ -57,7 +57,7 @@ class ParkingServiceTest {
         String normalisedRegistrationNumber = "ABC12";
         int spaceNumber = 1;
 
-        ParkedVehicle parkedVehicle = new ParkedVehicle(normalisedRegistrationNumber, vechicleConfig, spaceNumber, timeIn);
+        ParkedVehicle parkedVehicle = new ParkedVehicle(normalisedRegistrationNumber, vehicleConfig, spaceNumber, timeIn);
         when(carParkStorage.leave(normalisedRegistrationNumber)).thenReturn(parkedVehicle);
 
         Bill bill = parkingService.bill(registrationNumber);
