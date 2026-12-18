@@ -2,9 +2,11 @@ package com.task.carpark;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
 @SpringBootTest
-class CarparkApplicationTests {
+@ActiveProfiles("test")
+class CarParkApplicationTest {
 
 	@Test
 	void contextLoads() {
