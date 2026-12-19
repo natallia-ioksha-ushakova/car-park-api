@@ -5,50 +5,81 @@
 Make sure you have installed:
 
 - **Java JDK 25 or later** (depending on the project's Java version).
-- **Apache Maven 3.9.16 or later**.
 
-You can verify your installations by running:
+You can verify your Java installation by running:
 
 ```bash
 java -version
-mvn -version
 ```
 
-### Run the application
+The project uses **Maven Wrapper**, which automatically downloads and uses the required Maven version. No separate Maven installation is needed.
 
-1. Clone the repository:
 
-```bash
-git clone <repository-url>
-```
+## Run the application
 
-2. Navigate to the project directory:
+1. **Clone the repository:**
 
-```bash
-cd <project-directory>
-```
+   ```bash
+   git clone <repository-url>
+   ```
 
-3. Build the application:
+2. **Navigate to the project directory:**
 
-```bash
-mvn clean install
-```
+   ```bash
+   cd <project-directory>
+   ```
 
-4. Run the application:
+3. **Verify Maven Wrapper:**
 
-```bash
-mvn spring-boot:run
-```
+    - **Linux / macOS:**
+      ```bash
+      ./mvnw -version
+      ```
+
+    - **Windows:**
+      ```bash
+      .\mvnw.cmd -version
+      ```
+
+4. **Build the application:**
+
+    - **Linux / macOS:**
+      ```bash
+      ./mvnw clean install
+      ```
+
+    - **Windows:**
+      ```bash
+      .\mvnw.cmd clean install
+      ```
+
+5. **Run the application:**
+
+    - **Linux / macOS:**
+      ```bash
+      ./mvnw spring-boot:run
+      ```
+
+    - **Windows:**
+      ```bash
+      .\mvnw.cmd spring-boot:run
+      ```
 
 The application will start using the default Spring profile and configuration.
 
-### Run tests
+## Run tests
 
-To execute the unit and integration tests, run:
+To execute the unit and integration tests:
 
-```bash
-mvn test
-```
+- **Linux / macOS:**
+  ```bash
+  ./mvnw test
+  ```
+
+- **Windows:**
+  ```bash
+  .\mvnw.cmd test
+  ```
 
 ### API Endpoints
 

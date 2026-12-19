@@ -2,6 +2,7 @@ package com.task.carpark.service;
 
 import com.task.carpark.config.AdditionalChangeProperties;
 import com.task.carpark.config.VehicleTypeProperties;
+import com.task.carpark.exception.VehicleTypeException;
 import com.task.carpark.model.Bill;
 import com.task.carpark.model.ParkedVehicle;
 import com.task.carpark.model.ParkingAvailability;
@@ -26,7 +27,12 @@ public class ParkingService {
     private final VehicleTypeProperties vehicleTypeProperties;
 
     public ParkedVehicle park(String registrationNumber, int vehicleCode) {
-        return carParkStorage.park(normalise(registrationNumber), vehicleTypeProperties.getTypes().get(vehicleCode), now());
+        VehicleTypeProperties.VehicleConfig vehicleConfig = vehicleTypeProperties.getTypes().get(vehicleCode);
+        if(vehicleConfig == null) {
+            throw new VehicleTypeException(vehicleCode);
+        }
+
+        return carParkStorage.park(normalise(registrationNumber), vehicleConfig, now());
     }
 
     public Bill bill(String registrationNumber) {
